@@ -428,9 +428,24 @@ static void UpdateShiftStatus(int pressed, unsigned char key)
 
 void I_GetEvent(void)
 {
-    event_t event;
+    event_t event = {0,0,0,0};
     int pressed;
     unsigned char key;
+
+    // grap from stdin
+    key = getchar();
+    if (key == EOF)
+        return;
+
+    event.data1 = key;
+
+    event.type = ev_keydown;
+    D_PostEvent(&event);
+
+    event.type = ev_keyup;
+    D_PostEvent(&event);
+
+    return;
 
     // put event-grabbing stuff in here
     
@@ -493,6 +508,8 @@ void I_GetEvent(void)
 
 void I_InitInput(void)
 {
+    return;
+
     kbd_init();
 
     //UpdateFocus();
