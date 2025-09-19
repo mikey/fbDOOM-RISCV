@@ -437,6 +437,15 @@ void I_GetEvent(void)
     if (key == EOF)
         return;
 
+    if (key == 'a') key = KEY_LEFTARROW;
+    else if (key == 'd') key = KEY_RIGHTARROW;
+    else if (key == 'w') key = KEY_UPARROW;
+    else if (key == 's') key = KEY_DOWNARROW;
+    else if (key == ' ') key = KEY_FIRE;
+    else if (key == 'e') key = KEY_USE;
+    else if (key == 'q') key = KEY_ESCAPE;
+    else if (key == 'f') key = KEY_FIRE;
+
     event.data1 = key;
 
     event.type = ev_keydown;
